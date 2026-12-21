@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <path d="M129 84 L60 128" stroke="#E85814" stroke-width="12" stroke-linecap="round"/>
+  <path d="M129 84 L195 128" stroke="#2276DC" stroke-width="12" stroke-linecap="round"/>
+  <path d="M60 128 L128 172" stroke="#2276DC" stroke-width="12" stroke-linecap="round"/>
+  <path d="M128 172 L195 128" stroke="#E85814" stroke-width="12" stroke-linecap="round"/>
+
+  <circle cx="129" cy="84" r="16" fill="#2276DC"/>
+  <circle cx="60" cy="128" r="20" fill="#E85814"/>
+  <circle cx="195" cy="128" r="20" fill="#E85814"/>
+  <circle cx="128" cy="172" r="16" fill="#2276DC"/>
+
+  <circle cx="129" cy="84" r="7" fill="#FFFFFF"/>
+  <circle cx="129" cy="84" r="3" fill="#2276DC"/>
+  <circle cx="60" cy="128" r="10" fill="#FFFFFF"/>
+  <circle cx="60" cy="128" r="4" fill="#E85814"/>
+  <circle cx="195" cy="128" r="10" fill="#FFFFFF"/>
+  <circle cx="195" cy="128" r="4" fill="#E85814"/>
+  <circle cx="128" cy="172" r="7" fill="#FFFFFF"/>
+  <rect x="126.5" y="166.5" width="3" height="11" rx="0.5" fill="#2276DC"/>
+  <rect x="122.5" y="170.5" width="11" height="3" rx="0.5" fill="#2276DC"/>
+</svg>

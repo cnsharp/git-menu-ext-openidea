@@ -1,0 +1,55 @@
+id = "cnsharp.git-menu-ext"
+name = "Git Menu Ext"
+version = "0.1.0"
+icon = "icons/logo.svg"
+description = "Extra Git actions: copy branch name, delete branches by keyword, delete outdated branches, export changed files and add files to .gitignore."
+authors = ["CnSharp Studio <support@cnsharp.com>"]
+homepage = "https://www.cnsharp.com"
+license = "MIT"
+change-notes = "1.0.0 — OpenIDEA port of the IntelliJ Git Menu Ext plugin."
+categories = ["vcs", "tools"]
+engines.openidea = "^1.18"
+wasm = "dist/plugin.wasm"
+# Commands are activated on demand; no background work at start-up.
+activation = ["on-command:*", "on-startup-finished", "on-event:vcs-changed"]
+
+[capabilities]
+required = [
+    "project.read",
+    "vcs.read",
+    "clipboard",
+    "storage",
+    "process:git",
+    "process:bash",
+]
+optional = ["events"]
+
+[[contributes.commands]]
+id = "copy-branch-name"
+title = "Git Menu Ext: Copy Branch Name"
+category = "Git Menu Ext"
+
+[[contributes.commands]]
+id = "delete-branches"
+title = "Git Menu Ext: Delete Branches..."
+category = "Git Menu Ext"
+
+[[contributes.commands]]
+id = "delete-outdated-branches"
+title = "Git Menu Ext: Delete Outdated Branches..."
+category = "Git Menu Ext"
+
+[[contributes.commands]]
+id = "export-changed-files"
+title = "Git Menu Ext: Export Changed Files..."
+category = "Git Menu Ext"
+
+[[contributes.commands]]
+id = "add-to-gitignore"
+title = "Add to .gitignore"
+category = "Git Menu Ext"
+
+# Only on project files (right-click); needs selected_paths from the tree.
+[[contributes.menus]]
+menu = "projectView.context"
+command = "add-to-gitignore"
