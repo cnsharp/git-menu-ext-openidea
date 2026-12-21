@@ -31,11 +31,11 @@ if { [ -n "$KEY" ] && [ -z "$PUBLISHER" ]; } || { [ -z "$KEY" ] && [ -n "$PUBLIS
   exit 1
 fi
 
+echo "==> building (dist/plugin.wasm is git-ignored)"
+"$CLI" build .
+
 echo "==> validating package"
 "$CLI" check .
-
-echo "==> building"
-"$CLI" build .
 
 manifest_value() {
   local key="$1"
