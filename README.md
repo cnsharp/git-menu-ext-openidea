@@ -1,6 +1,6 @@
 # Git Menu Ext for OpenIDEA
 
-A port of the [Git Menu Ext IntelliJ plugin](../git-menu-ext-intellij) to [OpenIDEA](https://openidea.sh).
+A port of the [Git Menu Ext IntelliJ plugin](https://github.com/cnsharp/git-menu-ext-intellij) to [OpenIDEA](https://openidea.sh).
 
 ## About this port
 
