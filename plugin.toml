@@ -1,12 +1,12 @@
 id = "cnsharp.git-menu-ext"
 name = "Git Menu Ext"
-version = "0.1.1"
+version = "0.1.2"
 icon = "icons/logo.svg"
 description = "Extra Git actions: copy branch name, delete branches by keyword, delete outdated branches and export changed files."
 authors = ["CnSharp Studio <support@cnsharp.com>"]
 homepage = "https://www.cnsharp.com"
 license = "MIT"
-change-notes = "0.1.1 — Hide Copy Branch Name on OpenIDEA 0.1.61+ (built-in); remove Add to .gitignore (built-in since 0.1.25)."
+change-notes = "0.1.2 — Export Changed Files writes blobs from the selected revision into a fresh staging directory and skips symlinks; 0.1.1: hide built-in Copy Branch Name and remove Add to .gitignore."
 categories = ["vcs", "tools"]
 engines.openidea = "^1.18"
 wasm = "dist/plugin.wasm"
