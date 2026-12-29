@@ -16,7 +16,8 @@ All commands are under **Tools → Git Menu Ext** (a submenu in the IDE's Tools 
 | **Delete Branches...** | Deletes local branches matching a keyword; optionally matching remote branches too. The current branch is always skipped and deletion uses `-D`. |
 | **Delete Outdated Branches...** | Fetches with `--prune`, finds local branches whose upstream is `gone`, lets you select which to delete (`-d` for fully merged, `-D` otherwise). |
 | **Export Changed Files...** | Picks two or more commits from the repository log, then exports the files changed between them as a directory tree or a zip archive. Supports an extension filter (e.g. `vue ts js`). |
-| **Add to .gitignore** | Adds the selected files in the Project view to `.gitignore`, untracking them with `git rm --cached` first when needed. Also available from the Project view context menu. |
+
+**Copy Branch Name** is only shown on OpenIDEA < 0.1.61 (plugin API < 1.24). From 0.1.61 onward the IDE has its own Copy Branch Name action in the Git branch menus and VCS Operations.
 
 Settings (last keyword, export extensions, output directory and zip choice) are stored in the host's plugin-wide key/value storage. In the IntelliJ version they were per project.
 
@@ -28,7 +29,7 @@ The IDE asks for these when the plugin is installed. They are needed because the
 - `clipboard` — copy the branch name.
 - `storage` — remember settings between sessions.
 - `process:git` (**high risk**) — all Git operations are executed through the pinned `git` binary.
-- `process:bash` (**high risk**) — used to write exported files into a user-chosen directory outside the project and to append to `.gitignore` when the git root is above the project root.
+- `process:bash` (**high risk**) — used to write exported files into a user-chosen directory outside the project.
 
 Git commands and VCS reads require the project to be marked **trusted** in OpenIDEA.
 

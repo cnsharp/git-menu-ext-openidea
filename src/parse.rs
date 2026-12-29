@@ -110,26 +110,6 @@ pub fn filter_extensions(files: &[String], extensions: &str) -> Vec<String> {
         .collect()
 }
 
-/// Appends new `.gitignore` entries, skipping ones already present, with a blank separator line.
-pub fn append_gitignore(existing: &str, entries: &[String]) -> String {
-    let existing_lines: Vec<&str> = existing.lines().map(str::trim).collect();
-    let mut out = existing.trim_end_matches('\n').to_owned();
-    let mut added = false;
-    for entry in entries {
-        let entry = entry.trim();
-        if entry.is_empty() || existing_lines.contains(&entry) || out.lines().any(|line| line.trim() == entry) {
-            continue;
-        }
-        if !added && !out.is_empty() && !out.ends_with("\n\n") {
-            out.push_str("\n\n");
-        }
-        out.push_str(entry);
-        out.push('\n');
-        added = true;
-    }
-    out
-}
-
 /// POSIX single-quote escaping for every user-controlled path/argument passed to `bash -c`.
 pub fn shell_quote(value: &str) -> String {
     format!("'{}'", value.replace('\'', r"'\''"))
@@ -180,12 +160,6 @@ mod tests {
         let files = ["a.vue".to_owned(), "b.ts".to_owned(), "c.txt".to_owned()];
         assert_eq!(filter_extensions(&files, ".vue ts"), ["a.vue", "b.ts"]);
         assert_eq!(filter_extensions(&files, ""), files);
-    }
-
-    #[test]
-    fn appends_gitignore_without_duplicates() {
-        let out = append_gitignore("node_modules\n", &["dist".into(), "node_modules".into(), "build".into()]);
-        assert_eq!(out, "node_modules\n\ndist\nbuild\n");
     }
 
     #[test]
